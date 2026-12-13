@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Derechos de la app del iPhone (aparato y tienda). El Universal Link del
+     enlace de invitación (docs/diseno-enlace-invitacion.md §3.4): Apple
+     descarga /.well-known/apple-app-site-association de privchat.wiki desde
+     su CDN y el sistema le entrega a la app los enlaces a /i. Exige la
+     capacidad «Associated Domains» en el App ID; con la firma automática,
+     xcodebuild -allowProvisioningUpdates la activa al archivar. -->
+<plist version="1.0"><dict>
+<key>com.apple.developer.associated-domains</key>
+<array><string>applinks:privchat.wiki</string></array>
+<!-- El buzón que comparte con la extensión de difusión (O333, compartir la pantalla): exige la capacidad «App Groups»
+     en los dos identificadores y el grupo creado en el portal de Apple. -->
+<key>com.apple.security.application-groups</key>
+<array><string>group.es.secureaudit.privchat</string></array>
+</dict></plist>

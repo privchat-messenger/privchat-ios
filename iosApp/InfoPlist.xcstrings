@@ -1,0 +1,122 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat uses the camera to read invitation QR codes, to take photos and videos, and for video calls, all sent encrypted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat usa la cámara para leer códigos QR de invitación, hacer fotos y vídeos y en las videollamadas, todo cifrado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat использует камеру, чтобы считывать QR-коды приглашений, делать фото и видео и для видеозвонков; всё передаётся в зашифрованном виде."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat 使用相机读取邀请二维码、拍摄照片和视频以及进行视频通话，全部加密发送。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat uses the microphone to record voice notes and videos, and for calls, all sent encrypted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat usa el micrófono para grabar notas de voz y vídeos y en las llamadas, todo cifrado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat использует микрофон, чтобы записывать голосовые заметки и видео и для звонков; всё передаётся в зашифрованном виде."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat 使用麦克风录制语音消息和视频以及进行通话，全部加密发送。"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat uses the local network only when you turn on In person, to talk to a contact on the same network without internet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat usa la red local solo cuando enciendes «En persona», para hablar con un contacto que está en la misma red sin internet."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat использует локальную сеть, только когда вы включаете режим «Лично», чтобы общаться с контактом в той же сети без интернета."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅当你开启“面对面”时，PrivChat 才会使用本地网络，以便与同一网络中、没有互联网的联系人通信。"
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat uses Bluetooth only for In person (talking to a nearby contact without internet) and for the Mesh (connecting to your LoRa radio)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat usa Bluetooth solo para «En persona» (hablar con un contacto cercano sin internet) y para la Malla (conectar con tu radio LoRa)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat использует Bluetooth только для режима «Лично» (общение с контактом рядом без интернета) и для «Сети» (подключение к вашему радио LoRa)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PrivChat 仅在“面对面”（无网络时与附近的联系人通信）和“网状网络”（连接你的 LoRa 无线电）中使用蓝牙。"
+          }
+        }
+      }
+    }
+  }
+}

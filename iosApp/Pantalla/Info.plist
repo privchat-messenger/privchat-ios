@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- La extensión de difusión (O333): compartir la pantalla del iPhone en una llamada de grupo. La versión y la
+     compilación, las de la app (generar-xcodeproj.py y construir-sim.sh las ponen). -->
+<plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleDisplayName</key><string>PrivChat</string>
+<key>CFBundleExecutable</key><string>PrivChatPantalla</string>
+<key>CFBundleIdentifier</key><string>es.secureaudit.privchat.pantalla</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleName</key><string>PrivChatPantalla</string>
+<key>CFBundlePackageType</key><string>XPC!</string>
+<key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
+<key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+<key>CFBundleSupportedPlatforms</key><array><string>iPhoneOS</string></array>
+<key>MinimumOSVersion</key><string>15.0</string>
+<key>UIDeviceFamily</key><array><integer>1</integer></array>
+<key>NSExtension</key><dict>
+  <key>NSExtensionPointIdentifier</key><string>com.apple.broadcast-services-upload</string>
+  <key>NSExtensionPrincipalClass</key><string>PCPantallaHandler</string>
+  <key>RPBroadcastProcessMode</key><string>RPBroadcastProcessModeSampleBuffer</string>
+</dict>
+</dict></plist>
