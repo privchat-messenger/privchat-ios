@@ -1,0 +1,453 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9CC291A9B6B9D0A26FED0BFA /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBDDDA18E098E6AAC497263F /* main.swift */; };
+		D771F946556E490452678EDC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3D060283ADEDB22F9ED129D7 /* Assets.xcassets */; };
+		55A0A7D98D7884C135114AE0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DADB8B87C358639B52E5C5A8 /* PrivacyInfo.xcprivacy */; };
+		F46996C16E904098FB2C4C88 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 76F77DD4479856FA3AA51A1E /* InfoPlist.xcstrings */; };
+		C4A5F6C3CC816CBB3160F1B9 /* puentes_incorporados.txt in Resources */ = {isa = PBXBuildFile; fileRef = 863E62AFC4D55CED67056C8C /* puentes_incorporados.txt */; };
+		5D0F3E83752217D9A448912D /* PrivChatPantalla.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 3FA5F38D5245491DBD0C388A /* PrivChatPantalla.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		1A08A3488312E261228A604C /* CuentasPantalla.swift in Sources */ = {isa = PBXBuildFile; fileRef = F713D48D89018818FD527936 /* CuentasPantalla.swift */; };
+		D2E45AE9C6F324DA21CB11BB /* CodificadorVT.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F65DE685765E3B45526EDCE /* CodificadorVT.swift */; };
+		D345EC618A673C485CA00C66 /* Escalador.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21074EFDB739FAA7FBAE5B4C /* Escalador.swift */; };
+		1C813716DD5EE9F95AB42B84 /* Motor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB02DF6276D741CA89030F32 /* Motor.swift */; };
+		9005214BDC3B204A0CF12966 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C3D817C247F603B9B7612F /* SampleHandler.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E5A045FA34594A61E6C7F786 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 18F85E4D6FDAF94EDCC7CD1F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0E37E1359CCB0ED444B299E5;
+			remoteInfo = PrivChatPantalla;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		86A4A51EFEC686056F29221C /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5D0F3E83752217D9A448912D /* PrivChatPantalla.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		80A8A8B76B9A87545BDE3F19 /* PrivChat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PrivChat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EBDDDA18E098E6AAC497263F /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		610106F500BD2578DABB4A57 /* Info-xcode.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-xcode.plist"; sourceTree = "<group>"; };
+		3D060283ADEDB22F9ED129D7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DADB8B87C358639B52E5C5A8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		76F77DD4479856FA3AA51A1E /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		863E62AFC4D55CED67056C8C /* puentes_incorporados.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = puentes_incorporados.txt; path = "../escritorio/src/jvmMain/resources/puentes_incorporados.txt"; sourceTree = SOURCE_ROOT; };
+		3FA5F38D5245491DBD0C388A /* PrivChatPantalla.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PrivChatPantalla.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D4AB8C19B48D098AAD4CD535 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B47CC998AF7138658D3CF551 /* Entitlements.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Entitlements.plist; sourceTree = "<group>"; };
+		F713D48D89018818FD527936 /* CuentasPantalla.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CuentasPantalla.swift; sourceTree = "<group>"; };
+		9F65DE685765E3B45526EDCE /* CodificadorVT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodificadorVT.swift; sourceTree = "<group>"; };
+		21074EFDB739FAA7FBAE5B4C /* Escalador.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Escalador.swift; sourceTree = "<group>"; };
+		BB02DF6276D741CA89030F32 /* Motor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motor.swift; sourceTree = "<group>"; };
+		C1C3D817C247F603B9B7612F /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		49A2066E0B35A91AE0DCD9AF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8DBE012D9DE9BB10FE27118C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		15594928FF75ED9E4168B51C = {
+			isa = PBXGroup;
+			children = (
+				5918DE02DA47F6ACDE5007B8 /* PrivChat */,
+				FD2D238462BA11B4FD9EB0AE /* Pantalla */,
+				69FBB3C2AF7DA2AF6B701D31 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5918DE02DA47F6ACDE5007B8 /* PrivChat */ = {
+			isa = PBXGroup;
+			children = (
+				EBDDDA18E098E6AAC497263F /* main.swift */,
+				610106F500BD2578DABB4A57 /* Info-xcode.plist */,
+				3D060283ADEDB22F9ED129D7 /* Assets.xcassets */,
+				DADB8B87C358639B52E5C5A8 /* PrivacyInfo.xcprivacy */,
+				76F77DD4479856FA3AA51A1E /* InfoPlist.xcstrings */,
+				863E62AFC4D55CED67056C8C /* puentes_incorporados.txt */,
+			);
+			name = PrivChat;
+			sourceTree = "<group>";
+		};
+		69FBB3C2AF7DA2AF6B701D31 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				80A8A8B76B9A87545BDE3F19 /* PrivChat.app */,
+				3FA5F38D5245491DBD0C388A /* PrivChatPantalla.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FD2D238462BA11B4FD9EB0AE /* Pantalla */ = {
+			isa = PBXGroup;
+			children = (
+				F713D48D89018818FD527936 /* CuentasPantalla.swift */,
+				9F65DE685765E3B45526EDCE /* CodificadorVT.swift */,
+				21074EFDB739FAA7FBAE5B4C /* Escalador.swift */,
+				BB02DF6276D741CA89030F32 /* Motor.swift */,
+				C1C3D817C247F603B9B7612F /* SampleHandler.swift */,
+				D4AB8C19B48D098AAD4CD535 /* Info.plist */,
+				B47CC998AF7138658D3CF551 /* Entitlements.plist */,
+			);
+			path = Pantalla;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		77D7743CEE5462A0569D9A77 /* PrivChat */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2E4AACA5C74869BDE869A0AC /* Build configuration list for PBXNativeTarget "PrivChat" */;
+			buildPhases = (
+				AB22E1E81EB5B89E7B62E109 /* Kotlin (Gradle) */,
+				28AB565B351B2A54EB79557C /* Sources */,
+				49A2066E0B35A91AE0DCD9AF /* Frameworks */,
+				A47A1FA0C81FD3FD8005AD4E /* Resources */,
+				86A4A51EFEC686056F29221C /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				45E801AD7197BD9F481DB070 /* PBXTargetDependency */,
+			);
+			name = PrivChat;
+			productName = PrivChat;
+			productReference = 80A8A8B76B9A87545BDE3F19 /* PrivChat.app */;
+			productType = "com.apple.product-type.application";
+		};
+		0E37E1359CCB0ED444B299E5 /* PrivChatPantalla */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2EF0E16E6F0FBAA04EE1CFD9 /* Build configuration list for PBXNativeTarget "PrivChatPantalla" */;
+			buildPhases = (
+				CC81A31CBF656B1A65B268DE /* Sources */,
+				8DBE012D9DE9BB10FE27118C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PrivChatPantalla;
+			productName = PrivChatPantalla;
+			productReference = 3FA5F38D5245491DBD0C388A /* PrivChatPantalla.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		18F85E4D6FDAF94EDCC7CD1F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					77D7743CEE5462A0569D9A77 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					0E37E1359CCB0ED444B299E5 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 541166C2FA5447FA1DEBCF98 /* Build configuration list for PBXProject "PrivChat" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				es,
+				ru,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 15594928FF75ED9E4168B51C;
+			productRefGroup = 69FBB3C2AF7DA2AF6B701D31 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				77D7743CEE5462A0569D9A77 /* PrivChat */,
+				0E37E1359CCB0ED444B299E5 /* PrivChatPantalla */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A47A1FA0C81FD3FD8005AD4E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D771F946556E490452678EDC /* Assets.xcassets in Resources */,
+				55A0A7D98D7884C135114AE0 /* PrivacyInfo.xcprivacy in Resources */,
+				F46996C16E904098FB2C4C88 /* InfoPlist.xcstrings in Resources */,
+				C4A5F6C3CC816CBB3160F1B9 /* puentes_incorporados.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AB22E1E81EB5B89E7B62E109 /* Kotlin (Gradle) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Kotlin (Gradle)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation as it has already been run\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\nexport JAVA_HOME=$(ls -d ~/jdk/*/Contents/Home 2>/dev/null | head -1)\n./gradlew :escritorio-app:embedAndSignAppleFrameworkForXcode\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		28AB565B351B2A54EB79557C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9CC291A9B6B9D0A26FED0BFA /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CC81A31CBF656B1A65B268DE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A08A3488312E261228A604C /* CuentasPantalla.swift in Sources */,
+				D2E45AE9C6F324DA21CB11BB /* CodificadorVT.swift in Sources */,
+				D345EC618A673C485CA00C66 /* Escalador.swift in Sources */,
+				1C813716DD5EE9F95AB42B84 /* Motor.swift in Sources */,
+				9005214BDC3B204A0CF12966 /* SampleHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		45E801AD7197BD9F481DB070 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0E37E1359CCB0ED444B299E5 /* PrivChatPantalla */;
+			targetProxy = E5A045FA34594A61E6C7F786 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		9DFDD2EC5150628538A8D667 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NONNULL = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		67C05B8147FCBF822A6ADCA5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NONNULL = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F9DDBD9A53ECFE5BD607F6DA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "IconoAzul IconoVioleta IconoRosa IconoAmbar";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "Entitlements.plist";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 55;
+				DEVELOPMENT_TEAM = YOURTEAMID;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../escritorio-app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Info-xcode.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.6.1;
+				OTHER_LDFLAGS = ("-framework", "PrivChatApp", "-framework", "UIKit", "-framework", "Foundation", "-framework", "Security", "-framework", "CoreFoundation", "-framework", "SystemConfiguration", "-framework", "CoreImage", "-framework", "CoreGraphics", "-framework", "QuartzCore", "-framework", "Metal", "-framework", "MetalKit", "-framework", "CoreText", "-framework", "AudioToolbox", "-framework", "AVFoundation", "-framework", "AVFAudio", "-framework", "UserNotifications", "-framework", "UniformTypeIdentifiers", "-framework", "PhotosUI", "-framework", "AVKit", "-framework", "CoreMedia", "-framework", "CoreVideo", "-framework", "VideoToolbox", "-framework", "CoreBluetooth", "-framework", "VisionKit", "-framework", "ReplayKit", "-framework", "Accelerate", "-lresolv", "-lc++", "-lsqlite3", "-liconv");
+				PRODUCT_BUNDLE_IDENTIFIER = es.secureaudit.privchat;
+				PRODUCT_NAME = PrivChat;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		658967C0071F349D3F5E4DE4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "IconoAzul IconoVioleta IconoRosa IconoAmbar";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "Entitlements.plist";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 55;
+				DEVELOPMENT_TEAM = YOURTEAMID;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../escritorio-app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Info-xcode.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.6.1;
+				OTHER_LDFLAGS = ("-framework", "PrivChatApp", "-framework", "UIKit", "-framework", "Foundation", "-framework", "Security", "-framework", "CoreFoundation", "-framework", "SystemConfiguration", "-framework", "CoreImage", "-framework", "CoreGraphics", "-framework", "QuartzCore", "-framework", "Metal", "-framework", "MetalKit", "-framework", "CoreText", "-framework", "AudioToolbox", "-framework", "AVFoundation", "-framework", "AVFAudio", "-framework", "UserNotifications", "-framework", "UniformTypeIdentifiers", "-framework", "PhotosUI", "-framework", "AVKit", "-framework", "CoreMedia", "-framework", "CoreVideo", "-framework", "VideoToolbox", "-framework", "CoreBluetooth", "-framework", "VisionKit", "-framework", "ReplayKit", "-framework", "Accelerate", "-lresolv", "-lc++", "-lsqlite3", "-liconv");
+				PRODUCT_BUNDLE_IDENTIFIER = es.secureaudit.privchat;
+				PRODUCT_NAME = PrivChat;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				CODE_SIGN_IDENTITY = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				PROVISIONING_PROFILE_SPECIFIER = "PrivChat App Store";
+			};
+			name = Release;
+		};
+		1F2BC3DBAA1322F622FC52F0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "Pantalla/Entitlements.plist";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 55;
+				DEVELOPMENT_TEAM = YOURTEAMID;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Pantalla/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.6.1;
+				PRODUCT_BUNDLE_IDENTIFIER = es.secureaudit.privchat.pantalla;
+				PRODUCT_NAME = PrivChatPantalla;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		0FABD270CF9C3D1AB8E7C16A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "Pantalla/Entitlements.plist";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 55;
+				DEVELOPMENT_TEAM = YOURTEAMID;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Pantalla/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.6.1;
+				PRODUCT_BUNDLE_IDENTIFIER = es.secureaudit.privchat.pantalla;
+				PRODUCT_NAME = PrivChatPantalla;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				CODE_SIGN_IDENTITY = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				PROVISIONING_PROFILE_SPECIFIER = "PrivChat Pantalla App Store";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		541166C2FA5447FA1DEBCF98 /* Build configuration list for PBXProject "PrivChat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9DFDD2EC5150628538A8D667 /* Debug */,
+				67C05B8147FCBF822A6ADCA5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2E4AACA5C74869BDE869A0AC /* Build configuration list for PBXNativeTarget "PrivChat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F9DDBD9A53ECFE5BD607F6DA /* Debug */,
+				658967C0071F349D3F5E4DE4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2EF0E16E6F0FBAA04EE1CFD9 /* Build configuration list for PBXNativeTarget "PrivChatPantalla" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1F2BC3DBAA1322F622FC52F0 /* Debug */,
+				0FABD270CF9C3D1AB8E7C16A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 18F85E4D6FDAF94EDCC7CD1F /* Project object */;
+}

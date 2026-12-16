@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  El icono de PrivChat para iOS, a partir del icono adaptativo de Android
+  (app/src/main/res/drawable/ic_launcher_*.xml): el mismo degradado de fondo
+  y la misma burbuja con el ojo de cerradura recortado (evenodd). En iOS el
+  icono se ve entero (el sistema pone su propia mascara redondeada), asi que
+  la burbuja se agranda un 35 % respecto a los 66/108 «seguros» de Android
+  para que no quede pequena dentro del cuadrado.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14181D"/>
+      <stop offset="1" stop-color="#0B0E11"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="108" fill="url(#fondo)"/>
+  <g transform="translate(54 54) scale(1.35) translate(-54 -54)">
+    <path fill="#5EE3A1" fill-rule="evenodd" d="M42,28 H66 A12,12 0 0 1 78,40 V54 A12,12 0 0 1 66,66 H52 L40,78 L42,66 A12,12 0 0 1 30,54 V40 A12,12 0 0 1 42,28 Z M50.5,51.06 A7,7 0 1 1 57.5,51.06 L59,58 L49,58 Z"/>
+  </g>
+</svg>

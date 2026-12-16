@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<!-- La extensión de difusión en el simulador (construir-sim.sh): como Entitlements-sim.plist de la app, en la sección
+     __TEXT,__entitlements del binario. -->
+<key>application-identifier</key><string>YOURTEAMID.es.secureaudit.privchat.pantalla</string>
+<key>com.apple.developer.team-identifier</key><string>YOURTEAMID</string>
+<key>com.apple.security.application-groups</key><array><string>group.es.secureaudit.privchat</string></array>
+<key>get-task-allow</key><true/>
+</dict></plist>
