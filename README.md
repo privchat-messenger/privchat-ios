@@ -16,7 +16,7 @@ The rest of the iPhone app is Kotlin and lives with each module: the core in
 `privchat-core` (`nucleo/src/iosMain/`) and the services and interface in
 `privchat-desktop` (`escritorio/src/iosMain/`, `escritorio-app/src/iosMain/`).
 
-This snapshot corresponds to **Android 2.36.1 (build 109), desktop 1.28.0, iPhone 1.6.1 (55) and PrivChat Live 1.28.0**.
+This snapshot corresponds to **Android 2.36.2 (build 110), desktop 1.28.0, iPhone 1.6.1 (55) and PrivChat Live 1.28.0**.
 
 ## Build it
 
