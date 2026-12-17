@@ -1,5 +1,10 @@
 # Changelog — PrivChat Messenger for iPhone
 
+## 1.6.2 (build 56) — 2026-12-17
+
+- Fixed: bringing your identity from another phone or restoring a backup failed if you took more than a minute to type the phrase and the PIN.
+- Fixed: after a wrong PIN, the second try failed even with the right PIN.
+
 ## 1.6.1 (build 55) — 2026-12-12
 
 - Fixed: after reopening the app, it sometimes took very long to come online, or never did, and you received no messages.

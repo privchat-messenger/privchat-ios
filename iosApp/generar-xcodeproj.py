@@ -34,8 +34,8 @@ import hashlib, os, pathlib
 AQUI = pathlib.Path(__file__).resolve().parent
 EQUIPO = "YOURTEAMID"
 PAQUETE = "es.secureaudit.privchat"
-VERSION = "1.6.1"
-COMPILACION = "55"
+VERSION = "1.6.2"
+COMPILACION = "56"
 # El perfil de distribucion (App Store), creado por la API con asc.py. Con el
 # no hace falta ningun dispositivo registrado ni perfil de desarrollo: el
 # archivado de Release firma directamente con Apple Distribution.
