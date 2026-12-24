@@ -1,5 +1,14 @@
 # Changelog — PrivChat Messenger for iPhone
 
+## 1.7.0 (build 57) — 2026-12-24
+
+- My notes: new “Journal” tab, with a page for each day, the year calendar and “on this day”.
+- Save to My notes from other apps with “Share” (turn it on in the Journal settings).
+- Links are saved as a card, without connecting to the page.
+- Notebooks to organise notes.
+- “Export to read”: a .zip with your notes and their attachments.
+- 12- or 24-hour clock in Appearance.
+
 ## 1.6.2 (build 56) — 2026-12-17
 
 - Fixed: bringing your identity from another phone or restoring a backup failed if you took more than a minute to type the phrase and the PIN.

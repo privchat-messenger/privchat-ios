@@ -34,8 +34,8 @@ import hashlib, os, pathlib
 AQUI = pathlib.Path(__file__).resolve().parent
 EQUIPO = "YOURTEAMID"
 PAQUETE = "es.secureaudit.privchat"
-VERSION = "1.6.2"
-COMPILACION = "56"
+VERSION = "1.7.0"
+COMPILACION = "57"
 # El perfil de distribucion (App Store), creado por la API con asc.py. Con el
 # no hace falta ningun dispositivo registrado ni perfil de desarrollo: el
 # archivado de Release firma directamente con Apple Distribution.
@@ -45,6 +45,11 @@ PERFIL = "PrivChat App Store"
 PAQUETE_PANTALLA = PAQUETE + ".pantalla"
 PERFIL_PANTALLA = "PrivChat Pantalla App Store"
 FUENTES_PANTALLA = ["CuentasPantalla.swift", "CodificadorVT.swift", "Escalador.swift", "Motor.swift", "SampleHandler.swift"]
+# La extensión de compartir (docs/diseno-diario-notas.md §5.4, «Guardar en Mis notas» desde otras apps): Swift y la
+# criptografía de privchat-cripto, sin el framework de Kotlin. Su perfil lo crea preparar-firma.sh, como el otro.
+PAQUETE_COMPARTIR = PAQUETE + ".compartir"
+PERFIL_COMPARTIR = "PrivChat Compartir App Store"
+FUENTES_COMPARTIR = ["Sellado.swift", "Textos.swift", "Recogida.swift", "CompartirController.swift"]
 FRAMEWORKS_SISTEMA = [
     "UIKit", "Foundation", "Security", "CoreFoundation", "SystemConfiguration", "CoreImage", "CoreGraphics",
     "QuartzCore", "Metal", "MetalKit", "CoreText", "AudioToolbox", "AVFoundation", "AVFAudio", "UserNotifications",
@@ -163,7 +168,7 @@ EXPORT_OPTIONS = f"""<?xml version="1.0" encoding="UTF-8"?>
 <key>destination</key><string>upload</string>
 <key>signingStyle</key><string>manual</string>
 <key>signingCertificate</key><string>Apple Distribution</string>
-<key>provisioningProfiles</key><dict><key>{PAQUETE}</key><string>{PERFIL}</string><key>{PAQUETE_PANTALLA}</key><string>{PERFIL_PANTALLA}</string></dict>
+<key>provisioningProfiles</key><dict><key>{PAQUETE}</key><string>{PERFIL}</string><key>{PAQUETE_PANTALLA}</key><string>{PERFIL_PANTALLA}</string><key>{PAQUETE_COMPARTIR}</key><string>{PERFIL_COMPARTIR}</string></dict>
 <key>teamID</key><string>{EQUIPO}</string>
 <key>uploadSymbols</key><true/>
 <key>manageAppVersionAndBuildNumber</key><false/>
@@ -198,7 +203,11 @@ def pbxproj() -> str:
         "objetivo-ext", "producto-ext", "grupo-ext", "ref-ext-info", "ref-ext-derechos", "bf-ext-embeber",
         "fase-ext-fuentes", "fase-ext-frameworks", "fase-embeber", "proxy-ext", "dep-ext",
         "cfg-ext-debug", "cfg-ext-release", "lista-ext",
-    ] + [f"ref-ext-{f}" for f in FUENTES_PANTALLA] + [f"bf-ext-{f}" for f in FUENTES_PANTALLA]}
+        # La extensión de compartir (diario, §5.4).
+        "objetivo-com", "producto-com", "grupo-com", "ref-com-info", "ref-com-derechos", "bf-com-embeber",
+        "fase-com-fuentes", "fase-com-frameworks", "proxy-com", "dep-com", "cfg-com-debug", "cfg-com-release", "lista-com",
+    ] + [f"ref-ext-{f}" for f in FUENTES_PANTALLA] + [f"bf-ext-{f}" for f in FUENTES_PANTALLA]
+      + [f"ref-com-{f}" for f in FUENTES_COMPARTIR] + [f"bf-com-{f}" for f in FUENTES_COMPARTIR]}
     comunes = f"""
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "IconoAzul IconoVioleta IconoRosa IconoAmbar";
@@ -245,6 +254,18 @@ def pbxproj() -> str:
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 """
+    # La de compartir: lo mismo, más la cabecera C y la biblioteca estática de privchat-cripto (cripto/construir-ios.sh).
+    com = (ext.replace("Pantalla/", "Compartir/").replace(PAQUETE_PANTALLA, PAQUETE_COMPARTIR).replace("PrivChatPantalla", "PrivChatCompartir")
+           + """\t\t\t\tDEAD_CODE_STRIPPING = YES;
+\t\t\t\tOTHER_LDFLAGS = ("$(PRIVCHAT_CRIPTO)/libprivchat_cripto.a", "-lc++", "-lsqlite3", "-liconv", "-lresolv");
+\t\t\t\t"PRIVCHAT_CRIPTO[sdk=iphoneos*]" = "$(SRCROOT)/../cripto/target/aarch64-apple-ios/release";
+\t\t\t\t"PRIVCHAT_CRIPTO[sdk=iphonesimulator*]" = "$(SRCROOT)/../cripto/target/aarch64-apple-ios-sim/release";
+\t\t\t\tSWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../cripto/privchat_cripto.h";
+""")
+    bf_com = "".join(f"\t\t{ids['bf-com-' + f]} /* {f} in Sources */ = {{isa = PBXBuildFile; fileRef = {ids['ref-com-' + f]} /* {f} */; }};\n" for f in FUENTES_COMPARTIR)
+    ref_com = "".join(f"\t\t{ids['ref-com-' + f]} /* {f} */ = {{isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = {f}; sourceTree = \"<group>\"; }};\n" for f in FUENTES_COMPARTIR)
+    hijos_com = "".join(f"\t\t\t\t{ids['ref-com-' + f]} /* {f} */,\n" for f in FUENTES_COMPARTIR)
+    fuentes_com = "".join(f"\t\t\t\t{ids['bf-com-' + f]} /* {f} in Sources */,\n" for f in FUENTES_COMPARTIR)
     bf_ext = "".join(f"\t\t{ids['bf-ext-' + f]} /* {f} in Sources */ = {{isa = PBXBuildFile; fileRef = {ids['ref-ext-' + f]} /* {f} */; }};\n" for f in FUENTES_PANTALLA)
     ref_ext = "".join(f"\t\t{ids['ref-ext-' + f]} /* {f} */ = {{isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = {f}; sourceTree = \"<group>\"; }};\n" for f in FUENTES_PANTALLA)
     hijos_ext = "".join(f"\t\t\t\t{ids['ref-ext-' + f]} /* {f} */,\n" for f in FUENTES_PANTALLA)
@@ -264,7 +285,8 @@ def pbxproj() -> str:
 		{ids['bf-xcstrings']} /* InfoPlist.xcstrings in Resources */ = {{isa = PBXBuildFile; fileRef = {ids['ref-xcstrings']} /* InfoPlist.xcstrings */; }};
 		{ids['bf-puentes']} /* puentes_incorporados.txt in Resources */ = {{isa = PBXBuildFile; fileRef = {ids['ref-puentes']} /* puentes_incorporados.txt */; }};
 		{ids['bf-ext-embeber']} /* PrivChatPantalla.appex in Embed App Extensions */ = {{isa = PBXBuildFile; fileRef = {ids['producto-ext']} /* PrivChatPantalla.appex */; settings = {{ATTRIBUTES = (RemoveHeadersOnCopy, ); }}; }};
-{bf_ext}/* End PBXBuildFile section */
+		{ids['bf-com-embeber']} /* PrivChatCompartir.appex in Embed App Extensions */ = {{isa = PBXBuildFile; fileRef = {ids['producto-com']} /* PrivChatCompartir.appex */; settings = {{ATTRIBUTES = (RemoveHeadersOnCopy, ); }}; }};
+{bf_ext}{bf_com}/* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		{ids['proxy-ext']} /* PBXContainerItemProxy */ = {{
@@ -273,6 +295,13 @@ def pbxproj() -> str:
 			proxyType = 1;
 			remoteGlobalIDString = {ids['objetivo-ext']};
 			remoteInfo = PrivChatPantalla;
+		}};
+		{ids['proxy-com']} /* PBXContainerItemProxy */ = {{
+			isa = PBXContainerItemProxy;
+			containerPortal = {ids['proyecto']} /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = {ids['objetivo-com']};
+			remoteInfo = PrivChatCompartir;
 		}};
 /* End PBXContainerItemProxy section */
 
@@ -284,6 +313,7 @@ def pbxproj() -> str:
 			dstSubfolderSpec = 13;
 			files = (
 				{ids['bf-ext-embeber']} /* PrivChatPantalla.appex in Embed App Extensions */,
+				{ids['bf-com-embeber']} /* PrivChatCompartir.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -301,7 +331,10 @@ def pbxproj() -> str:
 		{ids['producto-ext']} /* PrivChatPantalla.appex */ = {{isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PrivChatPantalla.appex; sourceTree = BUILT_PRODUCTS_DIR; }};
 		{ids['ref-ext-info']} /* Info.plist */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; }};
 		{ids['ref-ext-derechos']} /* Entitlements.plist */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Entitlements.plist; sourceTree = "<group>"; }};
-{ref_ext}/* End PBXFileReference section */
+		{ids['producto-com']} /* PrivChatCompartir.appex */ = {{isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PrivChatCompartir.appex; sourceTree = BUILT_PRODUCTS_DIR; }};
+		{ids['ref-com-info']} /* Info.plist */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; }};
+		{ids['ref-com-derechos']} /* Entitlements.plist */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Entitlements.plist; sourceTree = "<group>"; }};
+{ref_ext}{ref_com}/* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		{ids['fase-frameworks']} /* Frameworks */ = {{
@@ -318,6 +351,13 @@ def pbxproj() -> str:
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
+		{ids['fase-com-frameworks']} /* Frameworks */ = {{
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		}};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -326,6 +366,7 @@ def pbxproj() -> str:
 			children = (
 				{ids['grupo-app']} /* PrivChat */,
 				{ids['grupo-ext']} /* Pantalla */,
+				{ids['grupo-com']} /* Compartir */,
 				{ids['grupo-productos']} /* Products */,
 			);
 			sourceTree = "<group>";
@@ -348,6 +389,7 @@ def pbxproj() -> str:
 			children = (
 				{ids['producto']} /* PrivChat.app */,
 				{ids['producto-ext']} /* PrivChatPantalla.appex */,
+				{ids['producto-com']} /* PrivChatCompartir.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -359,6 +401,15 @@ def pbxproj() -> str:
 				{ids['ref-ext-derechos']} /* Entitlements.plist */,
 			);
 			path = Pantalla;
+			sourceTree = "<group>";
+		}};
+		{ids['grupo-com']} /* Compartir */ = {{
+			isa = PBXGroup;
+			children = (
+{hijos_com}				{ids['ref-com-info']} /* Info.plist */,
+				{ids['ref-com-derechos']} /* Entitlements.plist */,
+			);
+			path = Compartir;
 			sourceTree = "<group>";
 		}};
 /* End PBXGroup section */
@@ -378,6 +429,7 @@ def pbxproj() -> str:
 			);
 			dependencies = (
 				{ids['dep-ext']} /* PBXTargetDependency */,
+				{ids['dep-com']} /* PBXTargetDependency */,
 			);
 			name = PrivChat;
 			productName = PrivChat;
@@ -400,6 +452,22 @@ def pbxproj() -> str:
 			productReference = {ids['producto-ext']} /* PrivChatPantalla.appex */;
 			productType = "com.apple.product-type.app-extension";
 		}};
+		{ids['objetivo-com']} /* PrivChatCompartir */ = {{
+			isa = PBXNativeTarget;
+			buildConfigurationList = {ids['lista-com']} /* Build configuration list for PBXNativeTarget "PrivChatCompartir" */;
+			buildPhases = (
+				{ids['fase-com-fuentes']} /* Sources */,
+				{ids['fase-com-frameworks']} /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PrivChatCompartir;
+			productName = PrivChatCompartir;
+			productReference = {ids['producto-com']} /* PrivChatCompartir.appex */;
+			productType = "com.apple.product-type.app-extension";
+		}};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -414,6 +482,9 @@ def pbxproj() -> str:
 						CreatedOnToolsVersion = 15.0;
 					}};
 					{ids['objetivo-ext']} = {{
+						CreatedOnToolsVersion = 15.0;
+					}};
+					{ids['objetivo-com']} = {{
 						CreatedOnToolsVersion = 15.0;
 					}};
 				}};
@@ -436,6 +507,7 @@ def pbxproj() -> str:
 			targets = (
 				{ids['objetivo']} /* PrivChat */,
 				{ids['objetivo-ext']} /* PrivChatPantalla */,
+				{ids['objetivo-com']} /* PrivChatCompartir */,
 			);
 		}};
 /* End PBXProject section */
@@ -492,6 +564,13 @@ def pbxproj() -> str:
 {fuentes_ext}			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
+		{ids['fase-com-fuentes']} /* Sources */ = {{
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+{fuentes_com}			);
+			runOnlyForDeploymentPostprocessing = 0;
+		}};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -499,6 +578,11 @@ def pbxproj() -> str:
 			isa = PBXTargetDependency;
 			target = {ids['objetivo-ext']} /* PrivChatPantalla */;
 			targetProxy = {ids['proxy-ext']} /* PBXContainerItemProxy */;
+		}};
+		{ids['dep-com']} /* PBXTargetDependency */ = {{
+			isa = PBXTargetDependency;
+			target = {ids['objetivo-com']} /* PrivChatCompartir */;
+			targetProxy = {ids['proxy-com']} /* PBXContainerItemProxy */;
 		}};
 /* End PBXTargetDependency section */
 
@@ -560,6 +644,19 @@ def pbxproj() -> str:
 			}};
 			name = Release;
 		}};
+		{ids['cfg-com-debug']} /* Debug */ = {{
+			isa = XCBuildConfiguration;
+			buildSettings = {{{com}			}};
+			name = Debug;
+		}};
+		{ids['cfg-com-release']} /* Release */ = {{
+			isa = XCBuildConfiguration;
+			buildSettings = {{{com}				CODE_SIGN_IDENTITY = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				PROVISIONING_PROFILE_SPECIFIER = "{PERFIL_COMPARTIR}";
+			}};
+			name = Release;
+		}};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -586,6 +683,15 @@ def pbxproj() -> str:
 			buildConfigurations = (
 				{ids['cfg-ext-debug']} /* Debug */,
 				{ids['cfg-ext-release']} /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		}};
+		{ids['lista-com']} /* Build configuration list for PBXNativeTarget "PrivChatCompartir" */ = {{
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				{ids['cfg-com-debug']} /* Debug */,
+				{ids['cfg-com-release']} /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

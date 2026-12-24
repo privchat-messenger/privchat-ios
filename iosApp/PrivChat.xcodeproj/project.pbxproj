@@ -13,11 +13,16 @@
 		F46996C16E904098FB2C4C88 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 76F77DD4479856FA3AA51A1E /* InfoPlist.xcstrings */; };
 		C4A5F6C3CC816CBB3160F1B9 /* puentes_incorporados.txt in Resources */ = {isa = PBXBuildFile; fileRef = 863E62AFC4D55CED67056C8C /* puentes_incorporados.txt */; };
 		5D0F3E83752217D9A448912D /* PrivChatPantalla.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 3FA5F38D5245491DBD0C388A /* PrivChatPantalla.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8F80A9C34A5E8AD686D9FF05 /* PrivChatCompartir.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 57A77908D8676AF7D993707C /* PrivChatCompartir.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		1A08A3488312E261228A604C /* CuentasPantalla.swift in Sources */ = {isa = PBXBuildFile; fileRef = F713D48D89018818FD527936 /* CuentasPantalla.swift */; };
 		D2E45AE9C6F324DA21CB11BB /* CodificadorVT.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F65DE685765E3B45526EDCE /* CodificadorVT.swift */; };
 		D345EC618A673C485CA00C66 /* Escalador.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21074EFDB739FAA7FBAE5B4C /* Escalador.swift */; };
 		1C813716DD5EE9F95AB42B84 /* Motor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB02DF6276D741CA89030F32 /* Motor.swift */; };
 		9005214BDC3B204A0CF12966 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C3D817C247F603B9B7612F /* SampleHandler.swift */; };
+		53F0CC2874F0E6C1912A910B /* Sellado.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C2D2BC06CD5079D91B7070 /* Sellado.swift */; };
+		9DE022DA1AB96163CCFEBAFD /* Textos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B657E6319F96B7E63EB3E2B /* Textos.swift */; };
+		2C6FA1E31BC41EE3EE59A261 /* Recogida.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F02AF06D26DED5F5ECECB57 /* Recogida.swift */; };
+		BD75A65C79EB8728321B2484 /* CompartirController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60AE43317DDEB9E7EB25D21 /* CompartirController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -27,6 +32,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 0E37E1359CCB0ED444B299E5;
 			remoteInfo = PrivChatPantalla;
+		};
+		C10537658238BCC68F847DCB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 18F85E4D6FDAF94EDCC7CD1F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F8596563FA70F420BEBF61ED;
+			remoteInfo = PrivChatCompartir;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -38,6 +50,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				5D0F3E83752217D9A448912D /* PrivChatPantalla.appex in Embed App Extensions */,
+				8F80A9C34A5E8AD686D9FF05 /* PrivChatCompartir.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -55,11 +68,18 @@
 		3FA5F38D5245491DBD0C388A /* PrivChatPantalla.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PrivChatPantalla.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D4AB8C19B48D098AAD4CD535 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B47CC998AF7138658D3CF551 /* Entitlements.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Entitlements.plist; sourceTree = "<group>"; };
+		57A77908D8676AF7D993707C /* PrivChatCompartir.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PrivChatCompartir.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB3C43929BE9C62C1E090F00 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		51B1B7D161EFA9BE7C02DEF5 /* Entitlements.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Entitlements.plist; sourceTree = "<group>"; };
 		F713D48D89018818FD527936 /* CuentasPantalla.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CuentasPantalla.swift; sourceTree = "<group>"; };
 		9F65DE685765E3B45526EDCE /* CodificadorVT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodificadorVT.swift; sourceTree = "<group>"; };
 		21074EFDB739FAA7FBAE5B4C /* Escalador.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Escalador.swift; sourceTree = "<group>"; };
 		BB02DF6276D741CA89030F32 /* Motor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motor.swift; sourceTree = "<group>"; };
 		C1C3D817C247F603B9B7612F /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
+		52C2D2BC06CD5079D91B7070 /* Sellado.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sellado.swift; sourceTree = "<group>"; };
+		2B657E6319F96B7E63EB3E2B /* Textos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Textos.swift; sourceTree = "<group>"; };
+		6F02AF06D26DED5F5ECECB57 /* Recogida.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recogida.swift; sourceTree = "<group>"; };
+		A60AE43317DDEB9E7EB25D21 /* CompartirController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompartirController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,6 +97,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		02CB241EC2CF0E424AF02369 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -85,6 +112,7 @@
 			children = (
 				5918DE02DA47F6ACDE5007B8 /* PrivChat */,
 				FD2D238462BA11B4FD9EB0AE /* Pantalla */,
+				6CC0197F4333669431BE1D09 /* Compartir */,
 				69FBB3C2AF7DA2AF6B701D31 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -107,6 +135,7 @@
 			children = (
 				80A8A8B76B9A87545BDE3F19 /* PrivChat.app */,
 				3FA5F38D5245491DBD0C388A /* PrivChatPantalla.appex */,
+				57A77908D8676AF7D993707C /* PrivChatCompartir.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -123,6 +152,19 @@
 				B47CC998AF7138658D3CF551 /* Entitlements.plist */,
 			);
 			path = Pantalla;
+			sourceTree = "<group>";
+		};
+		6CC0197F4333669431BE1D09 /* Compartir */ = {
+			isa = PBXGroup;
+			children = (
+				52C2D2BC06CD5079D91B7070 /* Sellado.swift */,
+				2B657E6319F96B7E63EB3E2B /* Textos.swift */,
+				6F02AF06D26DED5F5ECECB57 /* Recogida.swift */,
+				A60AE43317DDEB9E7EB25D21 /* CompartirController.swift */,
+				BB3C43929BE9C62C1E090F00 /* Info.plist */,
+				51B1B7D161EFA9BE7C02DEF5 /* Entitlements.plist */,
+			);
+			path = Compartir;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -142,6 +184,7 @@
 			);
 			dependencies = (
 				45E801AD7197BD9F481DB070 /* PBXTargetDependency */,
+				FD465312D8D18826734E2AC2 /* PBXTargetDependency */,
 			);
 			name = PrivChat;
 			productName = PrivChat;
@@ -164,6 +207,22 @@
 			productReference = 3FA5F38D5245491DBD0C388A /* PrivChatPantalla.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		F8596563FA70F420BEBF61ED /* PrivChatCompartir */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DFB1231C6B96B6C24A897E92 /* Build configuration list for PBXNativeTarget "PrivChatCompartir" */;
+			buildPhases = (
+				C41B304B092C2F2479354744 /* Sources */,
+				02CB241EC2CF0E424AF02369 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PrivChatCompartir;
+			productName = PrivChatCompartir;
+			productReference = 57A77908D8676AF7D993707C /* PrivChatCompartir.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -178,6 +237,9 @@
 						CreatedOnToolsVersion = 15.0;
 					};
 					0E37E1359CCB0ED444B299E5 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					F8596563FA70F420BEBF61ED = {
 						CreatedOnToolsVersion = 15.0;
 					};
 				};
@@ -200,6 +262,7 @@
 			targets = (
 				77D7743CEE5462A0569D9A77 /* PrivChat */,
 				0E37E1359CCB0ED444B299E5 /* PrivChatPantalla */,
+				F8596563FA70F420BEBF61ED /* PrivChatCompartir */,
 			);
 		};
 /* End PBXProject section */
@@ -261,6 +324,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C41B304B092C2F2479354744 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				53F0CC2874F0E6C1912A910B /* Sellado.swift in Sources */,
+				9DE022DA1AB96163CCFEBAFD /* Textos.swift in Sources */,
+				2C6FA1E31BC41EE3EE59A261 /* Recogida.swift in Sources */,
+				BD75A65C79EB8728321B2484 /* CompartirController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -268,6 +342,11 @@
 			isa = PBXTargetDependency;
 			target = 0E37E1359CCB0ED444B299E5 /* PrivChatPantalla */;
 			targetProxy = E5A045FA34594A61E6C7F786 /* PBXContainerItemProxy */;
+		};
+		FD465312D8D18826734E2AC2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F8596563FA70F420BEBF61ED /* PrivChatCompartir */;
+			targetProxy = C10537658238BCC68F847DCB /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -313,7 +392,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "Entitlements.plist";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 56;
+				CURRENT_PROJECT_VERSION = 57;
 				DEVELOPMENT_TEAM = YOURTEAMID;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../escritorio-app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
@@ -321,7 +400,7 @@
 				INFOPLIST_FILE = "Info-xcode.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.6.2;
+				MARKETING_VERSION = 1.7.0;
 				OTHER_LDFLAGS = ("-framework", "PrivChatApp", "-framework", "UIKit", "-framework", "Foundation", "-framework", "Security", "-framework", "CoreFoundation", "-framework", "SystemConfiguration", "-framework", "CoreImage", "-framework", "CoreGraphics", "-framework", "QuartzCore", "-framework", "Metal", "-framework", "MetalKit", "-framework", "CoreText", "-framework", "AudioToolbox", "-framework", "AVFoundation", "-framework", "AVFAudio", "-framework", "UserNotifications", "-framework", "UniformTypeIdentifiers", "-framework", "PhotosUI", "-framework", "AVKit", "-framework", "CoreMedia", "-framework", "CoreVideo", "-framework", "VideoToolbox", "-framework", "CoreBluetooth", "-framework", "VisionKit", "-framework", "ReplayKit", "-framework", "Accelerate", "-lresolv", "-lc++", "-lsqlite3", "-liconv");
 				PRODUCT_BUNDLE_IDENTIFIER = es.secureaudit.privchat;
 				PRODUCT_NAME = PrivChat;
@@ -342,7 +421,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "Entitlements.plist";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 56;
+				CURRENT_PROJECT_VERSION = 57;
 				DEVELOPMENT_TEAM = YOURTEAMID;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../escritorio-app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
@@ -350,7 +429,7 @@
 				INFOPLIST_FILE = "Info-xcode.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.6.2;
+				MARKETING_VERSION = 1.7.0;
 				OTHER_LDFLAGS = ("-framework", "PrivChatApp", "-framework", "UIKit", "-framework", "Foundation", "-framework", "Security", "-framework", "CoreFoundation", "-framework", "SystemConfiguration", "-framework", "CoreImage", "-framework", "CoreGraphics", "-framework", "QuartzCore", "-framework", "Metal", "-framework", "MetalKit", "-framework", "CoreText", "-framework", "AudioToolbox", "-framework", "AVFoundation", "-framework", "AVFAudio", "-framework", "UserNotifications", "-framework", "UniformTypeIdentifiers", "-framework", "PhotosUI", "-framework", "AVKit", "-framework", "CoreMedia", "-framework", "CoreVideo", "-framework", "VideoToolbox", "-framework", "CoreBluetooth", "-framework", "VisionKit", "-framework", "ReplayKit", "-framework", "Accelerate", "-lresolv", "-lc++", "-lsqlite3", "-liconv");
 				PRODUCT_BUNDLE_IDENTIFIER = es.secureaudit.privchat;
 				PRODUCT_NAME = PrivChat;
@@ -371,13 +450,13 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "Pantalla/Entitlements.plist";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 56;
+				CURRENT_PROJECT_VERSION = 57;
 				DEVELOPMENT_TEAM = YOURTEAMID;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Pantalla/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.6.2;
+				MARKETING_VERSION = 1.7.0;
 				PRODUCT_BUNDLE_IDENTIFIER = es.secureaudit.privchat.pantalla;
 				PRODUCT_NAME = PrivChatPantalla;
 				SDKROOT = iphoneos;
@@ -396,13 +475,13 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "Pantalla/Entitlements.plist";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 56;
+				CURRENT_PROJECT_VERSION = 57;
 				DEVELOPMENT_TEAM = YOURTEAMID;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Pantalla/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.6.2;
+				MARKETING_VERSION = 1.7.0;
 				PRODUCT_BUNDLE_IDENTIFIER = es.secureaudit.privchat.pantalla;
 				PRODUCT_NAME = PrivChatPantalla;
 				SDKROOT = iphoneos;
@@ -414,6 +493,69 @@
 				CODE_SIGN_IDENTITY = "Apple Distribution";
 				CODE_SIGN_STYLE = Manual;
 				PROVISIONING_PROFILE_SPECIFIER = "PrivChat Pantalla App Store";
+			};
+			name = Release;
+		};
+		6945D0E06E1E8A14D50A5656 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "Compartir/Entitlements.plist";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 57;
+				DEVELOPMENT_TEAM = YOURTEAMID;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Compartir/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.7.0;
+				PRODUCT_BUNDLE_IDENTIFIER = es.secureaudit.privchat.compartir;
+				PRODUCT_NAME = PrivChatCompartir;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEAD_CODE_STRIPPING = YES;
+				OTHER_LDFLAGS = ("$(PRIVCHAT_CRIPTO)/libprivchat_cripto.a", "-lc++", "-lsqlite3", "-liconv", "-lresolv");
+				"PRIVCHAT_CRIPTO[sdk=iphoneos*]" = "$(SRCROOT)/../cripto/target/aarch64-apple-ios/release";
+				"PRIVCHAT_CRIPTO[sdk=iphonesimulator*]" = "$(SRCROOT)/../cripto/target/aarch64-apple-ios-sim/release";
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../cripto/privchat_cripto.h";
+			};
+			name = Debug;
+		};
+		4546C9E1B1261908FB301342 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "Compartir/Entitlements.plist";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 57;
+				DEVELOPMENT_TEAM = YOURTEAMID;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Compartir/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.7.0;
+				PRODUCT_BUNDLE_IDENTIFIER = es.secureaudit.privchat.compartir;
+				PRODUCT_NAME = PrivChatCompartir;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEAD_CODE_STRIPPING = YES;
+				OTHER_LDFLAGS = ("$(PRIVCHAT_CRIPTO)/libprivchat_cripto.a", "-lc++", "-lsqlite3", "-liconv", "-lresolv");
+				"PRIVCHAT_CRIPTO[sdk=iphoneos*]" = "$(SRCROOT)/../cripto/target/aarch64-apple-ios/release";
+				"PRIVCHAT_CRIPTO[sdk=iphonesimulator*]" = "$(SRCROOT)/../cripto/target/aarch64-apple-ios-sim/release";
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../cripto/privchat_cripto.h";
+				CODE_SIGN_IDENTITY = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				PROVISIONING_PROFILE_SPECIFIER = "PrivChat Compartir App Store";
 			};
 			name = Release;
 		};
@@ -443,6 +585,15 @@
 			buildConfigurations = (
 				1F2BC3DBAA1322F622FC52F0 /* Debug */,
 				0FABD270CF9C3D1AB8E7C16A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DFB1231C6B96B6C24A897E92 /* Build configuration list for PBXNativeTarget "PrivChatCompartir" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6945D0E06E1E8A14D50A5656 /* Debug */,
+				4546C9E1B1261908FB301342 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

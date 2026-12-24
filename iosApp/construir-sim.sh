@@ -21,6 +21,19 @@ EXT=PrivChat.app/PlugIns/PrivChatPantalla.appex
 mkdir -p "$EXT"
 ( cd Pantalla && xcrun -sdk iphonesimulator swiftc -O -target arm64-apple-ios15.0-simulator -application-extension     -module-name PrivChatPantalla -parse-as-library CuentasPantalla.swift CodificadorVT.swift Escalador.swift Motor.swift SampleHandler.swift     -framework ReplayKit -framework VideoToolbox -framework CoreMedia -framework CoreVideo -framework Accelerate -framework QuartzCore     -Xlinker -e -Xlinker _NSExtensionMain -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker Entitlements-sim.plist     -o "../$EXT/PrivChatPantalla" )
 cp Pantalla/Info.plist "$EXT/Info.plist"
+# La extensión de compartir (docs/diseno-diario-notas.md §5.4, «Guardar en Mis notas» desde otras apps): Swift y la
+# criptografía de privchat-cripto (cripto/construir-ios.sh), sin el framework de Kotlin, sin base y sin Tor.
+EXTC=PrivChat.app/PlugIns/PrivChatCompartir.appex
+mkdir -p "$EXTC"
+( cd Compartir && xcrun -sdk iphonesimulator swiftc -O -target arm64-apple-ios15.0-simulator -application-extension \
+    -module-name PrivChatCompartir -parse-as-library -import-objc-header ../../cripto/privchat_cripto.h \
+    Sellado.swift Textos.swift Recogida.swift CompartirController.swift \
+    ../../cripto/target/aarch64-apple-ios-sim/release/libprivchat_cripto.a \
+    -framework UIKit -framework ImageIO -framework UniformTypeIdentifiers -framework CoreGraphics -framework Security \
+    -lc++ -lsqlite3 -liconv -lresolv -Xlinker -dead_strip \
+    -Xlinker -e -Xlinker _NSExtensionMain -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker Entitlements-sim.plist \
+    -o "../$EXTC/PrivChatCompartir" )
+cp Compartir/Info.plist "$EXTC/Info.plist"
 # El catálogo de iconos (19-11-2026): el principal y los alternativos del
 # «Color del icono» de Apariencia. Sin él, setAlternateIconName no tiene
 # ningún icono que poner (en Xcode lo hace el propio proyecto).
@@ -32,6 +45,7 @@ VERSION=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' generar-xcodeproj.py)
 COMPILACION=$(sed -n 's/^COMPILACION = "\(.*\)"/\1/p' generar-xcodeproj.py)
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" -c "Set :CFBundleVersion $COMPILACION" PrivChat.app/Info.plist
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" -c "Set :CFBundleVersion $COMPILACION" "$EXT/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" -c "Set :CFBundleVersion $COMPILACION" "$EXTC/Info.plist"
 # Los puentes incorporados: EL MISMO fichero que reparte el PC (el recurso del
 # jar de :escritorio). En iOS se lee del bundle (Plataforma.ios.kt).
 cp ../escritorio/src/jvmMain/resources/puentes_incorporados.txt PrivChat.app/ 2>/dev/null ||   cp ../escritorio/src/commonMain/resources/puentes_incorporados.txt PrivChat.app/ 2>/dev/null ||   echo "AVISO: no encuentro puentes_incorporados.txt"
